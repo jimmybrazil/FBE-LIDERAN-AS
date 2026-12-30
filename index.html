@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBE | Diretoria Nacional</title>
+  <meta name="description" content="Conheça a diretoria nacional da Federação Brasileira dos Estudantes.">
+  <style>
+    :root {
+      --fundo: #2D2D2D;
+      --cartao: #353535;
+      --borda: #66676C;
+      --verde: #00FFBA;
+      --azul: #1237B9;
+      --amarelo: #FFCC00;
+      --texto: #FFFFFF;
+      --suave: #D6D6D8;
+      --escuro: #2D2D2D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      overflow-x: hidden;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    svg { display: block; }
+    a { color: var(--texto); }
+    a:hover { color: var(--verde); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    .icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .largura { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .pular { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--verde); color: var(--escuro); border-radius: 10px; }
+    .pular:focus { top: 12px; }
+    .pular:hover { color: var(--escuro); }
+
+    /* Menu, igual ao da página inicial */
+    header { position: relative; z-index: 5; padding-top: 20px; }
+    .barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px 12px 22px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; }
+    .marca-menu { flex: none; }
+    .marca-menu svg { width: 96px; height: auto; }
+    nav ul { display: flex; align-items: center; gap: 26px; list-style: none; font-weight: 600; }
+    nav a { text-decoration: none; }
+    nav a[aria-current="page"] { color: var(--verde); }
+    .acoes { display: flex; align-items: center; gap: 10px; }
+    .menu-botao { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--texto); background: var(--fundo); border: 1.5px solid var(--borda); border-radius: 12px; cursor: pointer; }
+    .botao { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px; font: inherit; font-weight: 700; text-decoration: none; border: 1.5px solid var(--verde); border-radius: 14px; }
+    .cheio { color: var(--escuro); background: var(--verde); }
+    .cheio:hover { color: var(--escuro); filter: brightness(0.92); }
+    .vazado { color: var(--texto); }
+    .acoes .botao { min-height: 44px; padding: 0 20px; }
+    .so-celular { display: none; }
+
+    /* Abertura */
+    .abertura { position: relative; display: flex; align-items: center; justify-content: center; min-height: 520px; margin-top: 20px; padding: 80px 16px; overflow: hidden; }
+    .mosaico { position: absolute; height: auto; pointer-events: none; }
+    .mosaico-topo { top: 0; right: 0; width: clamp(130px, 22vw, 300px); }
+    .mosaico-base { left: 0; bottom: 0; width: clamp(150px, 28vw, 380px); }
+    .chamariz { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
+    h1 { font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.03em; text-align: right; }
+    h1 span { display: block; }
+    h1 .menor { font-size: 0.74em; }
+    h1 em, h2 em { font-style: normal; }
+    h1 em { color: var(--verde); }
+    .seta { width: clamp(48px, 10vw, 120px); height: auto; flex: none; }
+
+    /* Diretoria */
+    .diretoria { padding-top: 72px; }
+    .titulo { max-width: 660px; margin: 0 auto 44px; text-align: center; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.2; }
+    .titulo h2 em { color: var(--verde); }
+    .titulo p { margin-top: 10px; color: var(--suave); }
+    .grade { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; list-style: none; }
+    .pessoa { width: calc((100% - 36px) / 3); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px 18px; text-align: center; background: var(--cartao); border-radius: 24px; }
+    .foto { position: relative; width: 172px; height: 172px; flex: none; overflow: hidden; border: 10px solid var(--verde); border-radius: 50%; }
+    .foto img { position: absolute; display: block; max-width: none; height: auto; }
+    h3 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .cargo { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 8px; font-weight: 700; text-transform: uppercase; line-height: 1.3; }
+    .cargo span { max-width: min(100%, 250px); padding: 4px 14px; background: var(--azul); border-radius: 14px; text-wrap: balance; }
+    .area { max-width: 260px; margin: 10px auto 0; line-height: 1.35; color: var(--suave); }
+
+    /* Convite */
+    .convite { position: relative; margin-top: 84px; padding: 64px 20px; text-align: center; border-top: 1.5px solid var(--verde); }
+    .convite h2 { font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.08; text-transform: uppercase; }
+    .convite h2 span { display: block; }
+    .convite h2 em { color: var(--amarelo); }
+    .convite h2 .minusculo { font-size: 0.8em; text-transform: none; }
+    .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+
+    /* Rodapé, igual ao das outras páginas */
+    footer { padding: 24px 0; font-size: 0.875rem; text-align: center; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 10px; max-width: 780px; margin: 0 auto; padding-bottom: 16px; border-bottom: 1.5px solid var(--verde); font-weight: 600; }
+    .links > * { display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+    .links > * + * { border-left: 1.5px solid var(--verde); }
+    .links a { text-decoration: none; }
+    .links .logo-mini { width: 62px; height: auto; }
+    .direitos { margin-top: 12px; line-height: 1.6; color: var(--suave); }
+    .direitos span { display: block; }
+
+    @media (max-width: 900px) {
+      .pessoa { width: calc((100% - 18px) / 2); }
+    }
+    @media (max-width: 1080px) {
+      .menu-botao { display: flex; }
+      nav { display: none; position: absolute; left: -1.5px; right: -1.5px; top: calc(100% + 8px); padding: 8px 22px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 20px; }
+      nav.aberto { display: block; }
+      nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+      nav a { display: block; padding: 11px 0; }
+    }
+    @media (max-width: 600px) {
+      .acoes .cadastre { display: none; }
+      .so-celular { display: block; }
+      .barra { padding-left: 14px; }
+      .marca-menu svg { width: 78px; }
+      .abertura { min-height: 440px; padding: 90px 0 120px; }
+      .grade { gap: 12px; }
+      .pessoa { width: 100%; flex-direction: row; gap: 14px; padding: 16px 14px; text-align: left; }
+      .foto { width: 96px; height: 96px; border-width: 6px; }
+      h3 { font-size: 1.25rem; }
+      .cargo { align-items: flex-start; font-size: 0.85rem; }
+      .cargo span { padding: 2px 10px; }
+      .area { margin: 8px 0 0; font-size: 0.95rem; }
+      .diretoria { padding-top: 48px; }
+      .botoes .botao { width: 100%; }
+      .links > * { padding: 0 10px; }
+      .links > * + * { border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Desenhos usados pelo logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="rastro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#00FFBA" stop-opacity="0"/>
+        <stop offset="1" stop-color="#00FFBA"/>
+      </linearGradient>
+      <linearGradient id="globo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#009CF5"/>
+        <stop offset="1" stop-color="#1237B9"/>
+      </linearGradient>
+      <g id="marca">
+        <rect x="100" y="78" width="402" height="459" fill="url(#rastro)"/>
+        <path fill="#00FFBA" d="M500 78H791V158H600V268H755V348H600V537H500Z"/>
+        <path fill="#00FFBA" fill-rule="evenodd" d="M808 78H1000C1090 78 1143 130 1143 205C1143 250 1122 282 1092 300C1132 317 1155 357 1155 412C1155 490 1095 537 1005 537H808ZM903 158V262H990C1025 262 1047 243 1047 210C1047 178 1025 158 990 158ZM903 342V456H995C1037 456 1061 435 1061 399C1061 364 1037 342 995 342Z"/>
+        <path fill="#00FFBA" d="M1180 78H1455V158H1274V268H1434V348H1274V456H1455V537H1180Z"/>
+        <path fill="#FFCC00" stroke="#FFCC00" stroke-width="16" stroke-linejoin="round" d="M183 310L494 96V520Z"/>
+        <path fill="#2D2D2D" d="M502 193A120 120 0 0 0 502 433Z"/>
+        <circle cx="502" cy="313" r="90" fill="url(#globo)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="largura">
+    <div class="barra">
+      <a class="marca-menu" href="index.html" aria-label="FBE, página inicial">
+        <svg viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg>
+      </a>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#federacao">A Federação</a></li>
+          <li><a href="index.html#mural">Mural</a></li>
+          <li><a href="index.html#participar">Como participar</a></li>
+          <li><a href="liderancas.html" aria-current="page">Lideranças</a></li>
+          <li><a href="index.html#comunidade">Comunidade</a></li>
+          <li class="so-celular"><a href="cadastro.html">Cadastre-se</a></li>
+        </ul>
+      </nav>
+      <div class="acoes">
+        <a class="botao vazado cadastre" href="cadastro.html">Cadastre-se</a>
+        <a class="botao cheio" href="login.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.5 2 5.5 5v2z"/></svg>Entrar</a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura">
+      <svg class="mosaico mosaico-topo" viewBox="0 0 300 200" aria-hidden="true"><path fill="var(--texto)" d="M200 100H100A100 100 0 0 1 200 0Z"/><rect x="200" y="0" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--azul)" d="M300 100H200A100 100 0 0 0 300 200Z"/><path fill="var(--amarelo)" d="M200 200H100A100 100 0 0 1 200 100Z"/><rect x="135" y="35" width="30" height="30" fill="var(--azul)"/><rect x="40" y="120" width="40" height="40" fill="var(--texto)"/></svg>
+      <svg class="mosaico mosaico-base" viewBox="0 0 400 400" aria-hidden="true"><path fill="var(--texto)" d="M100 100H0A100 100 0 0 1 100 0Z"/><path fill="var(--amarelo)" d="M0 200H100A100 100 0 0 0 0 100Z"/><rect x="130" y="130" width="44" height="44" fill="var(--azul)"/><path fill="var(--azul)" d="M100 200H0A100 100 0 0 0 100 300Z"/><rect x="100" y="200" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--texto)" d="M300 300H200A100 100 0 0 1 300 200Z"/><rect x="0" y="330" width="40" height="40" fill="var(--texto)"/><path fill="var(--azul)" d="M200 300H100A100 100 0 0 0 200 400Z"/><circle cx="250" cy="350" r="25" fill="var(--amarelo)"/><rect x="308" y="308" width="84" height="84" fill="none" stroke="var(--azul)" stroke-width="16"/><rect x="328" y="328" width="44" height="44" fill="var(--azul)"/></svg>
+      <div class="chamariz">
+        <h1><span>CONFIRA</span> <span class="menor">nossa <em>diretoria</em></span> <span class="menor"><em>nacional</em></span></h1>
+        <svg class="seta" viewBox="0 0 100 130" aria-hidden="true"><path fill="var(--verde)" stroke="var(--verde)" stroke-width="14" stroke-linejoin="round" d="M8 8L92 65L8 122L32 65Z"/></svg>
+      </div>
+    </section>
+
+    <section class="diretoria largura" aria-labelledby="titulo-diretoria">
+      <div class="titulo">
+        <h2 id="titulo-diretoria">Diretoria <em>Nacional</em></h2>
+        <p>Quem conduz o trabalho da Federação Brasileira dos Estudantes.</p>
+      </div>
+      <ul class="grade">
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/2RGNzYw4.jpg" alt="Jacó Israel" loading="lazy" style="width:190.8%;left:-43.5%;top:-5.8%">
+          </div>
+          <div>
+            <h3>Jacó Israel</h3>
+            <p class="cargo"><span>Presidente</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/bhfJ4vTk.png" alt="Letícia Perfeito" loading="lazy" style="width:111.6%;left:-6.8%;top:-13.9%">
+          </div>
+          <div>
+            <h3>Letícia Perfeito</h3>
+            <p class="cargo"><span>Vice-Presidente</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/64PGkxQr.jpg" alt="Júlio Cesar" loading="lazy" style="width:101.8%;left:-1.4%;top:-0.5%">
+          </div>
+          <div>
+            <h3>Júlio Cesar</h3>
+            <p class="cargo"><span>Secretário Geral</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/Tq3V9cTZ.jpg" alt="Rafael Nunes" loading="lazy" style="width:157.5%;left:-38.2%;top:-47.6%">
+          </div>
+          <div>
+            <h3>Rafael Nunes</h3>
+            <p class="cargo"><span>Tesoureiro</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/bYThaM73.jpg" alt="Matheus Romão" loading="lazy" style="width:120.0%;left:-0.1%;top:-4.8%">
+          </div>
+          <div>
+            <h3>Matheus Romão</h3>
+            <p class="cargo"><span>Diretor de Eventos</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/Ui6RHCfA.jpg" alt="Thiago Carvalho" loading="lazy" style="width:148.8%;left:-10.5%;top:-12.9%">
+          </div>
+          <div>
+            <h3>Thiago Carvalho</h3>
+            <p class="cargo"><span>Diretor de Formação e Liberdade Acadêmica</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/YWAt5kfE.jpg" alt="Luh Custódio" loading="lazy" style="width:103.3%;left:-3.3%;top:-6.3%">
+          </div>
+          <div>
+            <h3>Luh Custódio</h3>
+            <p class="cargo"><span>Diretora Nacional</span></p>
+          <p class="area">Oportunidades, qualificação e desenvolvimento</p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/JifhTbYa.jpg" alt="Matheus Pinheiro" loading="lazy" style="width:186.0%;left:-45.5%;top:-22.4%">
+          </div>
+          <div>
+            <h3>Matheus Pinheiro</h3>
+            <p class="cargo"><span>Diretor Nacional</span></p>
+          <p class="area">Relações institucionais e captação de recursos</p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/okAHxTEZ.jpg" alt="Sara Almeida" loading="lazy" style="width:150.2%;left:-20.4%;top:-47.7%">
+          </div>
+          <div>
+            <h3>Sara Almeida</h3>
+            <p class="cargo"><span>Diretora de Comunicação</span></p>
+          </div>
+        </li>
+        <li class="pessoa">
+          <div class="foto">
+            <img src="https://iili.io/ABkwSBtk.jpg" alt="Diretor Nacional de Representação e Políticas Estudantis" loading="lazy" style="width:154.8%;left:-24.2%;top:-61.0%">
+          </div>
+          <div>
+            <h3>Ivson Filho</h3>
+            <p class="cargo"><span>Diretor Nacional</span></p>
+          <p class="area">Representação e Políticas Estudantis</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="convite largura">
+      <h2><span>Venha <em>fazer</em></span> <span class="minusculo"><em>parte</em> dessa</span> <span class="minusculo"><em>história!</em></span></h2>
+      <div class="botoes">
+        <a class="botao cheio" href="https://chat.whatsapp.com/HOsqAJfGupl2onX4w3T0fM?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">ENTRAR NO GRUPO DO WHATSAPP <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+        <a class="botao vazado" href="https://www.instagram.com/fbeoficial/" target="_blank" rel="noopener">@fbeoficial no Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="largura">
+    <div class="links">
+      <div><svg class="logo-mini" viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg></div>
+      <div>Federação Brasileira dos Estudantes</div>
+      <a href="privacidade.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/></svg>Política de Privacidade</a>
+      <a href="termos.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 13h7M8.5 17h7"/></svg>Termos de Uso</a>
+    </div>
+    <p class="direitos">
+      <span>© 2027 Federação Brasileira dos Estudantes. Todos os direitos reservados.</span>
+      <span>Desenvolvido por Thiago Freitas.</span>
+    </p>
+  </footer>
+
+  <script>
+    const botao = document.getElementById('menu-botao');
+    const menu = document.getElementById('menu');
+    function alternarMenu(abrir) {
+      menu.classList.toggle('aberto', abrir);
+      botao.setAttribute('aria-expanded', abrir);
+      botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    }
+    botao.addEventListener('click', () => alternarMenu(!menu.classList.contains('aberto')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternarMenu(false); });
+  </script>
+</body>
+</html>
